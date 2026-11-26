@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mount-pod
+spec:
+  containers:
+    - name: app-container
+      image: nginx:latest
+      volumeMounts:
+        - mountPath: /mnt/readonly
+          name: my-storage
+  volumes:
+    - name: my-storage
+      persistentVolumeClaim:
+        claimName: gce-pvc 

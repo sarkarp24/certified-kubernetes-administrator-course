@@ -91,12 +91,14 @@ KUBE_LATEST=$(curl -L -s https://dl.k8s.io/release/stable.txt | awk 'BEGIN { FS=
 sudo mkdir -p /etc/apt/keyrings
 curl -fsSL https://pkgs.k8s.io/core:/stable:/${KUBE_LATEST}/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
     }
-    ```
+sudo mkdir -p /etc/apt/keyrings
+curl -fsSL https://pkgs.k8s.io/core:/stable:/1.33/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
 
 1. Add the Kubernetes apt repository
     ```bash
 echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/${KUBE_LATEST}/deb/ /" | sudo tee /etc/apt/sources.list.d/kubernetes.list
     ```
+echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/1.33/deb/ /" | sudo tee /etc/apt/sources.list.d/kubernetes.list
 
 1. Update apt package index, install kubelet, kubeadm and kubectl, and pin their version
     ```bash
@@ -120,7 +122,7 @@ sudo crictl config \
     Paste the following to the terminal
 
     ```bash
-cat <<EOF | sudo tee /etc/default/kubelet
+Bye, bye. I'm on 83%. cat <<EOF | sudo tee /etc/default/kubelet
 KUBELET_EXTRA_ARGS='--node-ip ${PRIMARY_IP}'
 EOF
     ```

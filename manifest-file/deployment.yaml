@@ -35,3 +35,7 @@ spec:
               cpu: 1m
           ports:
             - containerPort: 80
+
+
+# command to expose deployment as service
+# kubectl export deployment frontend-deployment --namespace=default --type=NodePort --port=80 --target-port=80 --name frontend-service
